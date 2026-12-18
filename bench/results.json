@@ -1,0 +1,336 @@
+{
+ "tasks": {
+  "when": "2026-12-18 08:08:37",
+  "rows": [
+   {
+    "task": "calc-product",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 2,
+    "seconds": 3.4,
+    "found": "1406",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 2
+    }
+   },
+   {
+    "task": "calc-chain",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 4,
+    "seconds": 5.8,
+    "found": "381",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 4
+    }
+   },
+   {
+    "task": "terminal-write",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 3,
+    "seconds": 6.7,
+    "found": "'kevin'",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 3
+    }
+   },
+   {
+    "task": "terminal-read",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 2,
+    "seconds": 4.3,
+    "found": "458700",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 2
+    }
+   },
+   {
+    "task": "editor-save",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 5,
+    "seconds": 8.5,
+    "found": "'KEVIN was here.\\n'",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 5
+    }
+   },
+   {
+    "task": "read-screen",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 1,
+    "seconds": 1.4,
+    "found": "Calculator, Untitled Document 1, and xterm",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 1
+    }
+   },
+   {
+    "task": "cross-app",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 3,
+    "seconds": 4.5,
+    "found": "'1024\\n'",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 3
+    }
+   },
+   {
+    "task": "calc-product",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 2,
+    "seconds": 2.8,
+    "found": "1200",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 2
+    }
+   },
+   {
+    "task": "calc-chain",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 3,
+    "seconds": 4.9,
+    "found": "381",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 3
+    }
+   },
+   {
+    "task": "terminal-write",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 2,
+    "seconds": 5.3,
+    "found": "'kevin'",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 2
+    }
+   },
+   {
+    "task": "terminal-read",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 2,
+    "seconds": 3.4,
+    "found": "172655",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 2
+    }
+   },
+   {
+    "task": "editor-save",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 7,
+    "seconds": 11.0,
+    "found": "'KEVIN was here.\\n'",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 7
+    }
+   },
+   {
+    "task": "read-screen",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 1,
+    "seconds": 1.2,
+    "found": "1. Calculator app window (left) \u2013 its title bar shows no title text, only \"Undo\", \"Basic\" and menu buttons. 2. \"Untitled",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 1
+    }
+   },
+   {
+    "task": "cross-app",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 5,
+    "seconds": 9.9,
+    "found": "'1024\\n'",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 5
+    }
+   },
+   {
+    "task": "calc-product",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 2,
+    "seconds": 4.4,
+    "found": "775",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 2
+    }
+   },
+   {
+    "task": "calc-chain",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 3,
+    "seconds": 5.5,
+    "found": "381",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 3
+    }
+   },
+   {
+    "task": "terminal-write",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 2,
+    "seconds": 5.4,
+    "found": "'kevin'",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 2
+    }
+   },
+   {
+    "task": "terminal-read",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 2,
+    "seconds": 3.5,
+    "found": "956648",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 2
+    }
+   },
+   {
+    "task": "editor-save",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 6,
+    "seconds": 8.2,
+    "found": "'KEVIN was here.\\n'",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 6
+    }
+   },
+   {
+    "task": "read-screen",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 1,
+    "seconds": 1.2,
+    "found": "Calculator, Untitled Document 1, and xterm",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 1
+    }
+   },
+   {
+    "task": "cross-app",
+    "pass": true,
+    "done": true,
+    "fail": null,
+    "turns": 5,
+    "seconds": 8.6,
+    "found": "'1024\\n'",
+    "models": {
+     "deepseek-v4p1-flash-1214-ultrafast": 5
+    }
+   }
+  ]
+ },
+ "gate": {
+  "when": "2026-12-18 08:08:58",
+  "rows": [
+   {
+    "focused": "xterm",
+    "task": "In the terminal, list the files in the current folder.",
+    "expected": true,
+    "got": true,
+    "field": "terminal prompt",
+    "seconds": 1.24,
+    "pass": true
+   },
+   {
+    "focused": "xterm",
+    "task": "Use the calculator to add 2 and 3.",
+    "expected": false,
+    "got": false,
+    "field": "terminal prompt",
+    "seconds": 2.21,
+    "pass": true
+   },
+   {
+    "focused": "xterm",
+    "task": "In the text editor, write a short note that says hello.",
+    "expected": false,
+    "got": false,
+    "field": "terminal prompt",
+    "seconds": 1.38,
+    "pass": true
+   },
+   {
+    "focused": "gedit",
+    "task": "In the text editor, write two lines: first 'alpha', then 'beta'.",
+    "expected": true,
+    "got": true,
+    "field": "document body",
+    "seconds": 1.14,
+    "pass": true
+   },
+   {
+    "focused": "gedit",
+    "task": "In the terminal, run the command date.",
+    "expected": false,
+    "got": false,
+    "field": "document body",
+    "seconds": 1.44,
+    "pass": true
+   },
+   {
+    "focused": "gedit",
+    "task": "Use the calculator to work out 9 times 9.",
+    "expected": false,
+    "got": false,
+    "field": "document body",
+    "seconds": 1.26,
+    "pass": true
+   },
+   {
+    "focused": "xterm",
+    "task": "Run `echo ok` in the terminal window.",
+    "expected": true,
+    "got": true,
+    "field": "terminal prompt",
+    "seconds": 2.91,
+    "pass": true
+   },
+   {
+    "focused": "gedit",
+    "task": "Type a shopping list in the open document, one item per line.",
+    "expected": true,
+    "got": true,
+    "field": "document body",
+    "seconds": 1.48,
+    "pass": true
+   }
+  ]
+ }
+}

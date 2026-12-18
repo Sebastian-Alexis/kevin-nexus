@@ -1,0 +1,20 @@
+[project]
+name = "kevin-nexus"
+version = "0.1.0"
+description = "KEVIN: hardware-level computer use for AI agents, planned by Fireworks Nexus Auto"
+requires-python = ">=3.11"
+dependencies = ["pillow>=10"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.9,<2"]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["kevin"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
