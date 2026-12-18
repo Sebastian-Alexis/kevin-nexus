@@ -4,7 +4,8 @@ The rails live here, between the model and the keyboard:
 - an action aimed outside the picture is never sent;
 - Enter on freshly typed text is held until a second look confirms the text sits in an input the task calls for;
 - a stop request is honoured before every turn and before every batch, and releases all keys and buttons;
-- typed text never reaches the log, the step list or the run folder.
+- typed text never reaches the log, the step list or the run folder;
+- a screen that stays pixel-identical while actions are sent ends the run instead of using up its turns.
 """
 import json
 import os
@@ -16,6 +17,7 @@ from .device import DeviceError
 from .planner import PlannerError
 
 ENTER = {"enter", "return"}
+DEAD_TURNS = 4   # turns of actions with a pixel-identical screen before the run gives up
 
 
 def describe(a):
@@ -79,6 +81,11 @@ def same(a, b, tolerance=0.01):
     return changed < tolerance * 160 * 90
 
 
+def identical(a, b):
+    """Not one pixel differs. Stricter than `same` on purpose: a single typed character is real progress."""
+    return a.size == b.size and ImageChops.difference(a.convert("RGB"), b.convert("RGB")).getbbox() is None
+
+
 def settle(device, timeout=2.5, interval=0.15):
     """The frame once the screen has stopped changing (or after `timeout`): what the next turn should look at."""
     prev = device.screenshot()
@@ -123,7 +130,7 @@ def run(task, device, planner, max_turns=30, log=print, should_stop=lambda: Fals
     if save_dir:
         os.makedirs(save_dir, exist_ok=True)
 
-    frame, typed_pending, idle = None, False, 0
+    frame, typed_pending, idle, dead = None, False, 0, 0
     for turn in range(1, max_turns + 1):
         if should_stop():
             return stopped(turn - 1)
@@ -199,5 +206,13 @@ def run(task, device, planner, max_turns=30, log=print, should_stop=lambda: Fals
             history[-1] += " | you gave no actions and did not set done"
         else:
             idle = 0
-        frame = settle(device) if sent else None
+        before, frame = frame, settle(device) if sent else None
+        if sent and identical(before, frame):
+            dead += 1
+            if dead >= DEAD_TURNS:
+                return result(False, f"the screen did not change at all over {DEAD_TURNS} turns of actions: "
+                                     "the computer is not responding to input, or shows nothing", turns=turn)
+            history[-1] += " | the screen did not change at all after these actions"
+        elif sent:
+            dead = 0
     return result(False, "max turns reached", turns=max_turns)

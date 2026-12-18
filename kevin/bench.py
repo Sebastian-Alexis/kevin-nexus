@@ -52,6 +52,8 @@ class Desktop:
                                                stderr=subprocess.DEVNULL, start_new_session=True))
             deadline = time.monotonic() + 15
             while not (wid := self.xdo("search", "--onlyvisible", "--name", pattern).split()):
+                if self.procs[-1].poll() is not None:
+                    raise RuntimeError(f"{' '.join(argv)} exited with status {self.procs[-1].returncode} on {self.display}")
                 if time.monotonic() > deadline:
                     raise RuntimeError(f"{argv[0]} did not open a window on {self.display}")
                 time.sleep(0.2)

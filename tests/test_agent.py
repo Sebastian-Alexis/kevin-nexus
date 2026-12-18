@@ -89,6 +89,14 @@ def test_enter_goes_through_when_the_input_fits_and_is_not_checked_after_a_click
     assert planner.gate_calls == 1   # only the Enter that would submit typed text
 
 
+def test_a_screen_that_never_changes_ends_the_run_instead_of_using_every_turn():
+    device = FakeDevice()   # every screenshot is the same white frame
+    planner = FakePlanner([Turn(observe="black", model="m", actions=[{"type": "click", "x": 5, "y": 5}]) for _ in range(20)])
+    result = run("t", device, planner, max_turns=20, log=lambda _: None)
+    assert not result["done"] and "did not change" in result["fail"]
+    assert result["turns"] == 4 and planner.calls == 4
+
+
 def test_an_unattached_computer_fails_before_any_model_call():
     planner = FakePlanner([])
     result = run("t", FakeDevice(health={"usb": "not attached", "signal": True}), planner, log=lambda _: None)

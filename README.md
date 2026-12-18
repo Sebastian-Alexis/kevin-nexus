@@ -50,7 +50,8 @@ export FIREWORKS_API_KEY=fw_...
 
 # or by hand: a desktop on :77, then a task
 .venv/bin/python -m kevin.sim --port 8080 --display :77 &
-DISPLAY=:77 xterm &
+until curl -sf http://127.0.0.1:8080/health >/dev/null; do sleep 0.2; done   # the desktop takes a second to start
+DISPLAY=:77 xterm & sleep 1
 .venv/bin/python -m kevin "In the terminal, run the command date and tell me what it printed" --device http://127.0.0.1:8080
 ```
 
@@ -104,7 +105,8 @@ An agent with a real keyboard can do real damage, so these checks sit between th
 - **Stop means stop.** A stop request is honoured before every turn and every batch and releases all keys and
   buttons. A client that drops the `/run` connection stops the run the same way.
 - **Typed text is never logged.** Logs, step lists and run folders record `type <N chars>`.
-- **Named failures.** "USB leg is down" and "no video" are reported as such before any model call.
+- **Named failures.** "USB leg is down" and "no video" are reported as such before any model call, and a screen
+  that stays pixel-identical through four turns of actions ends the run instead of using up its turns.
 
 ## How Fireworks Nexus is used
 
